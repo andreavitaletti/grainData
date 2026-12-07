@@ -48,3 +48,6 @@ __pycache__/
 *.pyc
 node_modules/
 .DS_Store
+
+# Slide generator (kept locally, removed from the repository)
+slides/build_slides.js
