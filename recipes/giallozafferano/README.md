@@ -1,37 +1,32 @@
-# GialloZafferano – ricette a base di riso
+# GialloZafferano – rice recipes
 
-| File | Contenuto |
+| File | Content |
 |---|---|
-| `giallozafferano_scraper.py` | Scarica le ricette di riso da ricette.giallozafferano.it (sitemap delle ricette, `robots.txt` rispettato, ritmo lento); istruzioni in `giallozafferano_scraper.md` |
-| `extract_rice.py` | Estrae dal dataset GialloZafferano le ricette con almeno un ingrediente "riso" in chicchi (esclusi derivati come farina o aceto di riso) |
-| `ricette_riso_originale.json` | Output originale dell'estrazione: 328 ricette |
-| `ricette_riso.json` | Ricette italiane: 249 (le 328 originali meno le 79 non italiane) |
-| `ricette_riso_non_italiane.json` | Le 79 ricette non propriamente italiane, tolte da `ricette_riso.json` |
-| `gz_not_italian.md` | Elenco motivato delle 79 ricette, con `source_id` |
+| `giallozafferano_scraper.py` | Downloads the rice recipes from ricette.giallozafferano.it (recipe sitemap, `robots.txt` respected, slow pace); instructions in `giallozafferano_scraper.md` |
+| `extract_rice.py` | Selects from a GialloZafferano dataset the recipes with at least one rice-grain ingredient (derivatives such as rice flour or rice vinegar excluded) |
+| `ricette_riso_originale.json` | Original output of the selection: 328 recipes |
+| `ricette_riso.json` | Italian recipes: 249 (the original 328 minus the 79 non-Italian ones) |
+| `ricette_riso_non_italiane.json` | The 79 recipes that are not really Italian, moved out of `ricette_riso.json` |
+| `gz_not_italian.md` | The 79 recipes with the reason for each, by `source_id` |
 
-Ogni ricetta ha i campi `title`, `ingredients` (lista di `{ingredient, quantity}`), `preparation` e `source_id`.
+The three JSON files were obtained by web scraping and are not included in the repository: the recipes belong to GialloZafferano.
 
-## Separazione delle ricette non italiane (2026-12-03)
+Each recipe has the fields `title`, `ingredients` (a list of `{ingredient, quantity}`), `preparation` and `source_id`.
 
-Alcune ricette di GialloZafferano a base di riso non sono propriamente italiane. Sono state individuate a mano, da titolo e
-ingredienti, e divise in tre livelli (dettagli in `gz_not_italian.md`):
+## Separating the non-Italian recipes (2026-12-03)
 
-| Livello | Ricette | Esempi |
+Some GialloZafferano rice recipes are not really Italian. They were identified by hand, from title and ingredients, and split into three levels (details in `gz_not_italian.md`):
+
+| Level | Recipes | Examples |
 |---|---|---|
-| Piatti di origine straniera | 40 | sushi (14), paella (5), poke (5), zongzi, riso alla cantonese, nasi goreng, biryani, dal, dolmades, pollo yassa, gallo pinto, jambalaya, lomo saltado |
-| Fusion / ispirazione straniera | 29 | curry con riso basmati, riso saltato con salsa di soia, bowl, "Sushi all'italiana", piatti con riso pilaf |
-| Casi dubbi | 10 | risotti con Sbrinz o Tête de Moine, riso con tofu, dolci con riso soffiato |
+| Dishes of foreign origin | 40 | sushi (14), paella (5), poke (5), zongzi, Cantonese rice, nasi goreng, biryani, dal, dolmades, chicken yassa, gallo pinto, jambalaya, lomo saltado |
+| Fusion / foreign inspiration | 29 | curry with basmati rice, stir-fried rice with soy sauce, bowls, "Italian-style sushi", dishes with pilaf rice |
+| Borderline cases | 10 | risottos with Sbrinz or Tête de Moine, rice with tofu, desserts with puffed rice |
 
-Tutte e 79 sono state spostate in `ricette_riso_non_italiane.json`, quindi `ricette_riso.json` ne contiene 249.
-L'unione dei due file coincide con le 328 ricette di `ricette_riso_originale.json` (stessi `source_id`). Il formato e
-l'ordine delle ricette sono quelli originali.
+All 79 were moved to `ricette_riso_non_italiane.json`, so `ricette_riso.json` contains 249. The two files together match the 328 recipes of `ricette_riso_originale.json` (same `source_id`s). The format and order of the recipes are unchanged.
 
-Restano in `ricette_riso.json` le ricette regionali italiane con nomi o ingredienti insoliti (Ravioli ris e coi,
-Canederli di riso, Paniscia, Sartù) e i risotti italiani con un solo ingrediente esotico (curcuma, liquirizia, pepe
-di Sichuan).
+`ricette_riso.json` keeps the Italian regional recipes with unusual names or ingredients (Ravioli ris e coi, rice canederli, Paniscia, Sartù) and the Italian risottos with a single exotic ingredient (turmeric, liquorice, Sichuan pepper).
 
-Nota: la colonna `idx` di `gz_not_italian.md` si riferisce alla posizione nel file originale (328 ricette).
+Note: the `idx` column of `gz_not_italian.md` refers to the position in the original file (328 recipes).
 
-**Impatto sull'ontologia:** `ontology/build_ontology.py` legge `ricette_riso.json`. Il 2026-12-03 l'ontologia, le
-basi di conoscenza e le statistiche di `ontology/README.md` sono state rigenerate sulle 249 ricette italiane
-(483 ricette in tutto con le altre fonti). Dettagli in `ontology/DECISIONI.md`, sezione 13.
+**Effect on the knowledge graph:** `build_abox.py` reads `ricette_riso.json`, and adds `ricette_riso_non_italiane.json` only with `--include-non-italian`. The graph and the statistics in `summary.md` are built on the 249 Italian recipes (468 recipes in all, with the other sources).
