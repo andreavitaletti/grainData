@@ -203,11 +203,11 @@ section("01", "Collect", "From web pages to a corpus of 468 rice recipes", "Step
 // 6. Four sources
 // =====================================================================
 {
-  const s = content("Four sources, two cuisines, 468 recipes", "Two Italian and two Korean sources. The two in each pair complement each other: a large popular site and a traditional collection. The imbalance is evident: 404 Italian recipes against 64 Korean ones. That is already a data fact that limits every comparison we make.");
+  const s = content("Four sources, two cuisines, 468 recipes", "Two Italian and two Korean sources. For GialloZafferano we kept only Italian recipes: 79 of its 328 rice recipes, such as sushi, paella or poke, were removed as not Italian. The two in each pair complement each other: a large popular site and a traditional collection. The imbalance is evident: 404 Italian recipes against 64 Korean ones. That is already a data fact that limits every comparison we make.");
   barH(s, "Rice recipes per source", ["GialloZafferano", "Accademia It. Cucina", "K-Food Archive", "My Korean Kitchen"], [249, 155, 24, 40],
     [HX.accent1, HX.accent1, HX.accent2, HX.accent2], 0.6, 1.5, 5.8, 4.9, { invertedColors: [HX.accent1, HX.accent1, HX.accent2, HX.accent2] });
   const src = [
-    [GOLD, "GialloZafferano", "Popular site, modern home cooking; names the variety"],
+    [GOLD, "GialloZafferano", "Names the variety; 79 non-Italian recipes removed"],
     [GOLD, "Accademia Italiana della Cucina", "Traditional regional recipes, each tied to a region"],
     [RED, "K-Food Archive", "Traditional dishes with their Korean names"],
     [RED, "My Korean Kitchen", "Widely used blog; quantities, times and nutrition"],
@@ -252,9 +252,9 @@ section("01", "Collect", "From web pages to a corpus of 468 rice recipes", "Step
 // 8. Selection and access
 // =====================================================================
 {
-  const s = content("Selection and access are data decisions too", "All four recipe sources were collected by web scraping, and the raw JSON files are the scraped pages, kept unmodified. Before any algorithm runs, we already made choices that shape the data: what counts as a rice recipe, which sites we can actually scrape, and how to keep the pipeline reproducible. GialloZafferano non-Italian recipes, like sushi or Cantonese rice, are kept in a separate file and can be added with one flag. The Accademia search returns 170 recipes, but 15 of them are sauces, broths and sides with no rice, and are dropped. These are not technicalities; they are part of the result and must be documented.");
+  const s = content("Selection and access are data decisions too", "All four recipe sources were collected by web scraping, and the raw JSON files are the scraped pages, kept unmodified. Before any algorithm runs, we already made choices that shape the data: what counts as a rice recipe, which sites we can actually scrape, and how to keep the pipeline reproducible. GialloZafferano returns 328 rice recipes, but 79 of them are not Italian: sushi, paella, poke, curries and other fusion dishes. We classified them by hand, from title and ingredients, and removed them, leaving 249; they are kept in a separate file and can be added back with one flag. The Accademia search returns 170 recipes, but 15 of them are sauces, broths and sides with no rice, and are dropped. These are not technicalities; they are part of the result and must be documented.");
   const cols = [
-    ["Selection rule", GOLD, "GialloZafferano: at least one rice-grain ingredient; the 79 non-Italian recipes are kept apart. Accademia: “riso” in name, ingredients or method, then the 15 results with no rice are dropped."],
+    ["Selection rule", GOLD, "GialloZafferano: at least one rice-grain ingredient (328), then 79 non-Italian ones removed by hand: sushi, paella, poke, curries. Accademia: “riso” in the text, then 15 with no rice dropped."],
     ["Access", RED, "Maangchi was the first choice for Korean recipes but blocks automated access, so My Korean Kitchen replaced it."],
     ["Reproducibility", GREEN, "All recipe files are web-scraped: one scraper per source, raw JSON kept unmodified; one script rebuilds the whole knowledge graph, source fixes included."],
   ];
