@@ -51,3 +51,6 @@ node_modules/
 
 # Slide generator (kept locally, removed from the repository)
 slides/build_slides.js
+
+# Old deck (pre-0.4.2), kept locally
+slides/Korea rice dataset (before 0.4.2).pptx
