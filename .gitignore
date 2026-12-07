@@ -37,6 +37,7 @@ recipe.owl
 recipe.ttl
 recipe-examples.*
 recipes/AccademiaItalianaDellaCucina/ontology.ttl
+recipes/AccademiaItalianaDellaCucina/ontology.onto.yaml
 
 # ---------------------------------------------------------------------------
 # Local environments and build artefacts
