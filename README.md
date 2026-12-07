@@ -17,7 +17,6 @@ It does **not** publish the knowledge graph itself, nor the recipes it is built 
 |---|---|---|
 | `rice.0.4.2.ttl` | Ontology (TBox + RBox), version 0.4.2: 22 classes, 27 object properties, 66 datatype properties | CC BY 4.0 |
 | `rice-traits.ttl` | Trait vocabulary: 26 rice grain traits (amylose content, stickiness, grain size, …) | CC BY 4.0 |
-| `rice.0.1.owl` … `rice.0.4.1.ttl` | Earlier versions of the ontology | CC BY 4.0 |
 | `build_abox.py` | Builds the knowledge graph (`rice-abox.ttl`) from the downloaded recipes and the cultivar tables | PolyForm Noncommercial 1.0.0 |
 | `recipes/*/` (`*.py`) | Scrapers and filters, one folder per source | PolyForm Noncommercial 1.0.0 |
 | `recipes/polite_fetch.py` | Shared HTTP client of the scrapers: honest User-Agent, `robots.txt` check, delays, stop on HTTP 429/503 | PolyForm Noncommercial 1.0.0 |

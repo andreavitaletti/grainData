@@ -1,5 +1,5 @@
-The ontology and trait vocabulary in this repository (rice.*.ttl, rice.*.owl, rice.*.owx,
-rice-traits.ttl, recipe*.ttl, recipe*.owl) and llm_prompt.md are licensed under the
+The ontology and trait vocabulary in this repository (rice.0.4.2.ttl, rice-traits.ttl)
+and llm_prompt.md are licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 

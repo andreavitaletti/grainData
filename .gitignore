@@ -26,6 +26,18 @@ genopheno/*.xlsx
 recipes/giallozafferano/*.docx
 
 # ---------------------------------------------------------------------------
+# Earlier ontology versions: only the latest (rice.0.4.2.ttl) is published
+# ---------------------------------------------------------------------------
+rice.0.1.owl
+rice.0.2.*
+rice.0.3*
+rice.0.4.ttl
+rice.0.4.1.ttl
+recipe.owl
+recipe.ttl
+recipe-examples.*
+
+# ---------------------------------------------------------------------------
 # Local environments and build artefacts
 # ---------------------------------------------------------------------------
 .venv/
