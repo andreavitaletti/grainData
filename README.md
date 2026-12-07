@@ -1,0 +1,120 @@
+# Rice Recipe Ontology
+
+An OWL ontology for rice recipes, rice cultivars and their phenotype and genotype data, built for a case study in computational gastronomy on rice in Italian and Korean cuisine (Sapienza University of Rome).
+
+This repository publishes:
+
+- **the ontology** (TBox) and the **trait vocabulary**, under CC BY 4.0;
+- **the code** that downloads the source recipes and rebuilds the knowledge graph (ABox), for research use only (see [Research-use notice](#research-use-notice)).
+
+It does **not** publish the knowledge graph itself, nor the recipes it is built from. All the recipe files used as sources were obtained by **web scraping** third-party websites. Their texts, images and collections belong to their owners and are not redistributed here.
+
+---
+
+## Contents
+
+| Path | What it is | License |
+|---|---|---|
+| `rice.0.4.2.ttl` | Ontology (TBox + RBox), version 0.4.2: 22 classes, 27 object properties, 66 datatype properties | CC BY 4.0 |
+| `rice-traits.ttl` | Trait vocabulary: 26 rice grain traits (amylose content, stickiness, grain size, …) | CC BY 4.0 |
+| `rice.0.1.owl` … `rice.0.4.1.ttl` | Earlier versions of the ontology | CC BY 4.0 |
+| `build_abox.py` | Builds the knowledge graph (`rice-abox.ttl`) from the downloaded recipes and the cultivar tables | PolyForm Noncommercial 1.0.0 |
+| `recipes/*/` (`*.py`) | Scrapers and filters, one folder per source | PolyForm Noncommercial 1.0.0 |
+| `recipes/polite_fetch.py` | Shared HTTP client of the scrapers: honest User-Agent, `robots.txt` check, delays, stop on HTTP 429/503 | PolyForm Noncommercial 1.0.0 |
+| `genopheno/*.py` | Download and extraction scripts for phenotype and genotype data | PolyForm Noncommercial 1.0.0 |
+| `work_with_onto/` | OWL 2 RL materialization and example SPARQL queries | PolyForm Noncommercial 1.0.0 |
+| `llm_prompt.md` | System prompt for an LLM that answers questions with SPARQL over the graph | CC BY 4.0 |
+
+### Not included
+
+| Not included | Why |
+|---|---|
+| `recipes/**/*.json` (the downloaded recipes) | Web-scraped from third-party sites; protected by copyright and database rights |
+| `rice-abox.ttl`, `work_with_onto/rice-abox-inferred.ttl` (the knowledge graph) | Built from the scraped recipes: contains their ingredient lists, method texts, descriptions and image links |
+| `genopheno/grain_quality_*.csv`, `3k_rg_accessions_*.csv`, `zhao2011_phenotypes.csv`, `phenotypes.xls`, `Dati_riso_rev.01.enterisi.it.xlsx` and the other downloaded tables | Bulk downloads from RiceVarMap, Zhao et al. 2011 and the Ente Nazionale Risi; RiceVarMap does not allow redistribution of its data in whole or in substantial part |
+
+The hand-curated cultivar tables (`genopheno/cultivar_genotype_phenotype.csv`, `cultivar_phenotypes_ricevarmap.csv`, `rice_type_phenotypes_korea.csv`) are available on request for research purposes.
+
+---
+
+## Research-use notice
+
+**The code in this repository is provided for scientific research only.** It is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/): you may use, modify and share it for non-commercial purposes; commercial use is not permitted.
+
+The scrapers download content from third-party websites. **This repository does not give you any right to that content.** Whether you may download it depends on who you are, where you are, and the terms of each site. Before running the scrapers, make sure you are allowed to:
+
+- **In the European Union**, research organisations and cultural heritage institutions may carry out text and data mining for scientific research on content they can lawfully access, under Article 3 of [Directive (EU) 2019/790](https://eur-lex.europa.eu/eli/dir/2019/790/eng) (in Italy, [Art. 70-ter of Law 633/1941](https://brocardi.it/legge-diritto-autore/titolo-i/capo-v/sezione-i/art70ter.html)). Anyone else relies on Article 4 (Art. 70-quater in Italy), which does not apply when the site has reserved its rights, for example in its terms of use or in `robots.txt`.
+- **Outside the European Union**, check the law that applies to you.
+- **In every case**, read the terms of use of each site.
+
+If you run the scrapers:
+
+- respect `robots.txt` and keep the delays between requests. The scrapers do this through `recipes/polite_fetch.py`: they never fetch a URL that `robots.txt` disallows, wait at least the `--delay` you give (5 seconds by default, 10 for the Accademia) or the `Crawl-delay` of the site if larger, and stop when the site answers HTTP 429 or 503;
+- identify yourself honestly. The scrapers refuse to run until you set `SCRAPER_CONTACT` to an email address or URL where site owners can reach you; it is sent in the `User-Agent` (`RiceOntologyResearchBot/1.0 (research use only; contact: …)`);
+- do not try to get around blocks, logins or rate limits: if a site refuses automated access, do not use it (as we did with maangchi.com);
+- keep the downloaded content securely, use it only for your research, and **do not redistribute it**;
+- when you publish results (counts, statistics, analyses), cite the original sources.
+
+The authors accept no liability for how the code is used. This notice is not legal advice.
+
+---
+
+## Sources
+
+| Source | Content | How it was obtained | Code |
+|---|---|---|---|
+| [GialloZafferano](https://www.giallozafferano.it/) | Italian recipes (249 used) | Web scraping | `recipes/giallozafferano/giallozafferano_scraper.py` (recipe sitemap, keeps rice recipes). The 249 recipes used so far were selected with `extract_rice.py` from an earlier scraped collection of 6,084 recipes, not included |
+| [Accademia Italiana della Cucina](https://www.accademiaitalianadellacucina.it/it/ricette) | Traditional Italian regional recipes (155 used) | Web scraping | `recipes/AccademiaItalianaDellaCucina/download_ricette.py`, then `estrai_ricette_riso.py` |
+| [K-Food Archive](https://kfoodarchive.com/en/recipes?category=rice) | Korean rice recipes (24) | Web scraping | `recipes/kfoodarchive/scrape_rice_kfoodarchive.py` |
+| [My Korean Kitchen](https://mykoreankitchen.com/) | Korean rice recipes (40) | Web scraping (WordPress API) | `recipes/mykoreankitchen/scrape_rice_mykoreankitchen.py` |
+| [Ente Nazionale Risi](https://www.enterisi.it/) | Milled-rice traits and recommended use of Italian cultivars | Downloaded data sheet | — |
+| [RiceVarMap v3](https://ricevarmap.ncpgr.cn/) | Genotype accessions; grain quality phenotypes (Xie et al. 2015) | Website search and download | `genopheno/download_qualities.py`, `ricevarmap_cultivar_search.py`, `extract_cultivar_phenotypes.py` |
+| Zhao et al. 2011, *Nature Communications* 2:467, [doi:10.1038/ncomms1467](https://doi.org/10.1038/ncomms1467) | Rice Diversity Panel 1 genotypes and phenotypes | Supplementary data | `genopheno/zhao2011_to_csv.py`, `extract_type_phenotypes_korea.py` |
+| [NCBI SRA](https://www.ncbi.nlm.nih.gov/sra) | Whole-genome sequencing runs of Carnaroli and Vialone Nano | Public metadata | — |
+
+If you use data from these sources, cite them and follow their terms. RiceVarMap asks to be cited as RiceVarMap v3.0.
+
+---
+
+## Rebuilding the knowledge graph
+
+Requirements: Python 3.8+, `rdflib`; the scrapers also need `requests` and `beautifulsoup4`.
+
+```bash
+# 1. Download the recipes (read the research-use notice first)
+export SCRAPER_CONTACT="https://your.university.page/"   # or your email address
+cd recipes/AccademiaItalianaDellaCucina
+python3 download_ricette.py -o ricette.json --delay 10
+python3 estrai_ricette_riso.py ricette.json ricette_riso.json
+cd ../kfoodarchive     && python3 scrape_rice_kfoodarchive.py rice_recipes_kfoodarchive.json
+cd ../mykoreankitchen  && python3 scrape_rice_mykoreankitchen.py rice_recipes_mykoreankitchen.json
+cd ../giallozafferano  && python3 giallozafferano_scraper.py -o ricette_riso.json   # many hours; --limit 20 to try it
+cd ../..
+
+# 2. Build the knowledge graph (writes rice-abox.ttl; needs the cultivar tables in genopheno/)
+python3 build_abox.py
+
+# 3. Optional: OWL 2 RL reasoning and queries
+cd work_with_onto
+python3 -m venv .venv && .venv/bin/pip install rdflib owlrl
+.venv/bin/python materialize.py
+.venv/bin/python carnaroli_recipes.py
+```
+
+Websites change: a scraper may need updating, and a rebuilt graph may differ from the one used in our analyses.
+
+---
+
+## Licenses
+
+- **Ontology and trait vocabulary** (`*.ttl`, `*.owl`, `llm_prompt.md`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); full text in [`LICENSE-ontology`](LICENSE-ontology). The ontology header also states it (`dcterms:license`).
+- **Code** (`*.py`, `*.rq`): [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/), research and other non-commercial use only; full text in [`LICENSE`](LICENSE).
+- **Third-party content** (recipes, images, phenotype and genotype data): not included, and not covered by these licenses. It remains the property of its owners.
+
+## Citation
+
+> Vitaletti, A. *Rice Recipe Ontology*, version 0.4.2. Sapienza University of Rome, 2026.
+
+## Contact
+
+Andrea Vitaletti, Sapienza University of Rome. For questions about the data, or requests from rights holders, see the contact details on the author's university page.

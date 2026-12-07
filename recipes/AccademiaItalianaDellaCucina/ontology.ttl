@@ -1,0 +1,84 @@
+@prefix onto: <https://example.org/ontologies/ricetteaccademiaitalianacucinarisoontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/ontologies/ricetteaccademiaitalianacucinarisoontology> a owl:Ontology ;
+    rdfs:label "RicetteAccademiaitalianacucinaRisoOntology" .
+
+onto:category a owl:Class ;
+    rdfs:label "Category" ;
+    rdfs:comment "Category with 8 values: Antipasti, Carni, pollame e selvaggina, Dolci e liquori, Minestre in brodo e zuppe, Pasta, riso e polenta (+3 more)" ;
+    rdfs:subClassOf owl:Thing .
+
+onto:has_category a owl:ObjectProperty ;
+    rdfs:label "has_category" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range onto:category .
+
+onto:has_ingredient a owl:ObjectProperty ;
+    rdfs:label "has_ingredient" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range onto:ingredient .
+
+onto:has_region a owl:ObjectProperty ;
+    rdfs:label "has_region" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range onto:region .
+
+onto:ingredient a owl:Class ;
+    rdfs:label "Ingredient" ;
+    rdfs:comment "Nested array in RicetteAccademiaitalianacucinaRiso" ;
+    rdfs:subClassOf owl:Thing .
+
+onto:region a owl:Class ;
+    rdfs:label "Region" ;
+    rdfs:comment "Category with 18 values: Abruzzo, Calabria, Campania, Emilia Romagna, Friuli Venezia Giulia (+13 more)" ;
+    rdfs:subClassOf owl:Thing .
+
+onto:ricetteaccademiaitalianacucinariso_ingredients a owl:DatatypeProperty ;
+    rdfs:label "ingredients" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range xsd:string .
+
+onto:ricetteaccademiaitalianacucinariso_name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range xsd:string .
+
+onto:ricetteaccademiaitalianacucinariso_process a owl:DatatypeProperty ;
+    rdfs:label "process" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range xsd:string .
+
+onto:ricetteaccademiaitalianacucinariso_url a owl:DatatypeProperty ;
+    rdfs:label "url" ;
+    rdfs:domain onto:ricetteaccademiaitalianacucinariso ;
+    rdfs:range xsd:string .
+
+onto:ricetteaccademiaitalianacucinariso a owl:Class ;
+    rdfs:label "RicetteAccademiaitalianacucinaRiso" ;
+    rdfs:comment "Derived from JSON data (170 records)" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:ricetteaccademiaitalianacucinariso_url ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:ricetteaccademiaitalianacucinariso_process ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:has_ingredient ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:ricetteaccademiaitalianacucinariso_ingredients ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:ricetteaccademiaitalianacucinariso_name ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:has_category ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty onto:has_region ],
+        owl:Thing .
+

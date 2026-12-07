@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# Third-party content: NOT redistributed (see README, "Research-use notice").
+# All recipe files were obtained by web scraping; the knowledge graph (ABox)
+# is built from them; the genopheno tables are downloads from RiceVarMap,
+# Zhao et al. 2011 and the Ente Nazionale Risi.
+# ---------------------------------------------------------------------------
+
+# Scraped recipes (any JSON under recipes/), scraper resume files, raw dataset
+recipes/**/*.json
+recipes/**/*.json.tmp
+recipes/**/*.json.done
+data/
+
+# Knowledge graph (ABox) built from the scraped recipes, and its inferred closure
+rice-abox.ttl
+*-abox*.ttl
+work_with_onto/rice-abox-inferred.ttl
+work_with_onto/*.csv
+
+# Downloaded phenotype / genotype data and spreadsheets
+genopheno/*.csv
+genopheno/*.xls
+genopheno/*.xlsx
+
+# Word export of a README (may embed screenshots of the source site)
+recipes/giallozafferano/*.docx
+
+# ---------------------------------------------------------------------------
+# Local environments and build artefacts
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

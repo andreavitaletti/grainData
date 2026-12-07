@@ -1,0 +1,91 @@
+@prefix :     <http://example.com/rice#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://example.com/rice-traits>
+    a owl:Ontology ;
+    owl:imports <http://example.com/rice> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Andrea Vitaletti, Sapienza University of Rome" ;
+    rdfs:label "Rice Phenotypic Traits Reference Vocabulary"@en,
+               "Vocabolario di riferimento dei tratti fenotipici del riso"@it ;
+    rdfs:comment "Controlled vocabulary of :Trait individuals corresponding to the traits in genopheno/."@en .
+
+:AmyloseContent a owl:NamedIndividual, :Trait ;
+    rdfs:label "amylose content"@en, "contenuto di amilosio"@it .
+
+:ProteinContent a owl:NamedIndividual, :Trait ;
+    rdfs:label "protein content"@en, "contenuto proteico"@it .
+
+:AlkaliSpreadingValue a owl:NamedIndividual, :Trait ;
+    rdfs:label "alkali spreading value"@en, "valore di gelatinizzazione alcalina"@it .
+
+:Crystallinity a owl:NamedIndividual, :Trait ;
+    rdfs:label "grain crystallinity"@en, "cristallinità del chicco"@it .
+
+:Consistency a owl:NamedIndividual, :Trait ;
+    rdfs:label "cooked rice consistency"@en, "consistenza del riso cotto"@it .
+
+:Stickiness a owl:NamedIndividual, :Trait ;
+    rdfs:label "cooked rice stickiness"@en, "collagenosità / adesività"@it .
+
+:GrainLength a owl:NamedIndividual, :Trait ;
+    rdfs:label "milled grain length"@en, "lunghezza del chicco lavorato"@it .
+
+:GrainWidth a owl:NamedIndividual, :Trait ;
+    rdfs:label "milled grain width"@en, "larghezza del chicco lavorato"@it .
+
+:LengthWidthRatio a owl:NamedIndividual, :Trait ;
+    rdfs:label "milled grain length-width ratio"@en, "rapporto lunghezza/larghezza del chicco lavorato"@it .
+
+:BrownRiceLength a owl:NamedIndividual, :Trait ;
+    rdfs:label "brown rice length"@en, "lunghezza del riso integrale"@it .
+
+:BrownRiceWidth a owl:NamedIndividual, :Trait ;
+    rdfs:label "brown rice width"@en, "larghezza del riso integrale"@it .
+
+:BrownRiceLengthWidthRatio a owl:NamedIndividual, :Trait ;
+    rdfs:label "brown rice length-width ratio"@en, "rapporto lunghezza/larghezza del riso integrale"@it .
+
+:BrownRiceSurfaceArea a owl:NamedIndividual, :Trait ;
+    rdfs:label "brown rice surface area"@en, "superficie del riso integrale"@it .
+
+:BrownRiceVolume a owl:NamedIndividual, :Trait ;
+    rdfs:label "brown rice volume"@en, "volume del riso integrale"@it .
+
+:PaddyGrainLength a owl:NamedIndividual, :Trait ;
+    rdfs:label "paddy grain length"@en, "lunghezza del risone"@it .
+
+:PaddyGrainWidth a owl:NamedIndividual, :Trait ;
+    rdfs:label "paddy grain width"@en, "larghezza del risone"@it .
+
+:PaddyGrainLengthWidthRatio a owl:NamedIndividual, :Trait ;
+    rdfs:label "paddy grain length-width ratio"@en, "rapporto lunghezza/larghezza del risone"@it .
+
+:GrainLengthXie2015 a owl:NamedIndividual, :Trait ;
+    rdfs:label "grain length (Xie 2015)"@en .
+
+:GrainWidthXie2015 a owl:NamedIndividual, :Trait ;
+    rdfs:label "grain width (Xie 2015)"@en .
+
+:GrainThicknessXie2015 a owl:NamedIndividual, :Trait ;
+    rdfs:label "grain thickness (Xie 2015)"@en .
+
+:GrainWeightXie2015 a owl:NamedIndividual, :Trait ;
+    rdfs:label "grain weight (Xie 2015)"@en .
+
+:SpikeletLength a owl:NamedIndividual, :Trait ;
+    rdfs:label "spikelet length"@en, "lunghezza della spighetta"@it .
+
+:AwnLength a owl:NamedIndividual, :Trait ;
+    rdfs:label "awn length"@en, "lunghezza della resta"@it .
+
+:AwnPresence a owl:NamedIndividual, :Trait ;
+    rdfs:label "awn presence"@en, "presenza di resta"@it .
+
+:PericarpColor a owl:NamedIndividual, :Trait ;
+    rdfs:label "pericarp color"@en, "colore del pericarpo"@it .
+
+:SeedColor a owl:NamedIndividual, :Trait ;
+    rdfs:label "seed (hull) color"@en, "colore del seme (glumella)"@it .

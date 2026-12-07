@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <rdf:Description rdf:about="http://example.com/rice#Recipe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">recipe</rdfs:label>
+    <rdfs:label xml:lang="it">ricetta</rdfs:label>
+    <skos:definition xml:lang="en">A set of instructions for preparing a dish, listing ingredients and preparation steps.</skos:definition>
+    <rdfs:subClassOf rdf:nodeID="n16199fc5d44145c78666c98c316d0680b1"/>
+    <rdfs:subClassOf rdf:nodeID="n16199fc5d44145c78666c98c316d0680b2"/>
+    <rdfs:subClassOf rdf:nodeID="n16199fc5d44145c78666c98c316d0680b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#hasIngredient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has ingredient</rdfs:label>
+    <rdfs:label xml:lang="it">ha ingrediente</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Recipe"/>
+    <rdfs:range rdf:resource="http://example.com/rice#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#Genotype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">genotype</rdfs:label>
+    <rdfs:label xml:lang="it">genotipo</rdfs:label>
+    <skos:definition xml:lang="en">The genetic makeup that characterises a variety.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b12">
+    <rdf:first rdf:resource="http://example.com/rice#Variety"/>
+    <rdf:rest rdf:nodeID="n16199fc5d44145c78666c98c316d0680b13"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.com/rice#isInDataset"/>
+    <owl:someValuesFrom rdf:resource="http://example.com/rice#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#hasPhenotype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has phenotype</rdfs:label>
+    <rdfs:label xml:lang="it">ha fenotipo</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Variety"/>
+    <rdfs:range rdf:resource="http://example.com/rice#Phenotype"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b8">
+    <rdf:first rdf:resource="http://example.com/rice#Dataset"/>
+    <rdf:rest rdf:nodeID="n16199fc5d44145c78666c98c316d0680b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b14">
+    <rdf:first rdf:resource="http://example.com/rice#Phenotype"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#containsRecipe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">contains recipe</rdfs:label>
+    <rdfs:label xml:lang="it">contiene ricetta</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Dataset"/>
+    <rdfs:range rdf:resource="http://example.com/rice#Recipe"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#hasPreparationStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has preparation step</rdfs:label>
+    <rdfs:label xml:lang="it">ha passo di preparazione</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Recipe"/>
+    <rdfs:range rdf:resource="http://example.com/rice#PreparationStep"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#hasGenotype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has genotype</rdfs:label>
+    <rdfs:label xml:lang="it">ha genotipo</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Variety"/>
+    <rdfs:range rdf:resource="http://example.com/rice#Genotype"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#Rice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.com/rice#Ingredient"/>
+    <rdfs:subClassOf rdf:nodeID="n16199fc5d44145c78666c98c316d0680b4"/>
+    <rdfs:label xml:lang="en">rice</rdfs:label>
+    <rdfs:label xml:lang="it">riso</rdfs:label>
+    <skos:definition xml:lang="en">The grain of Oryza sativa (or Oryza glaberrima) used as a food ingredient.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#stepNumber">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">step number</rdfs:label>
+    <rdfs:label xml:lang="it">numero del passo</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#PreparationStep"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#instructionText">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">instruction text</rdfs:label>
+    <rdfs:label xml:lang="it">testo dell'istruzione</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#PreparationStep"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.com/rice#hasVariety"/>
+    <owl:someValuesFrom rdf:resource="http://example.com/rice#Variety"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#isInDataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is in dataset</rdfs:label>
+    <rdfs:label xml:lang="it">è nel dataset</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Recipe"/>
+    <rdfs:range rdf:resource="http://example.com/rice#Dataset"/>
+    <owl:inverseOf rdf:resource="http://example.com/rice#containsRecipe"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#Dataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">dataset</rdfs:label>
+    <rdfs:label xml:lang="it">dataset</rdfs:label>
+    <skos:definition xml:lang="en">A collection of data records, such as recipes, published or managed as a unit.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.com/rice#hasPreparationStep"/>
+    <owl:someValuesFrom rdf:resource="http://example.com/rice#PreparationStep"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.com/rice#hasGenotype"/>
+    <owl:someValuesFrom rdf:resource="http://example.com/rice#Genotype"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionIRI rdf:resource="http://example.com/rice/0.2"/>
+    <owl:versionInfo>0.2</owl:versionInfo>
+    <owl:priorVersion rdf:resource="http://example.com/myOntology"/>
+    <rdfs:label xml:lang="en">Rice recipe ontology</rdfs:label>
+    <rdfs:label xml:lang="it">Ontologia delle ricette a base di riso</rdfs:label>
+    <rdfs:comment xml:lang="en">Recipes in datasets, their ingredients and preparation steps, and rice varieties characterised by genotype and phenotype. Cleaned-up version of the Onto4ALL export rice.0.1.owl.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b10">
+    <rdf:first rdf:resource="http://example.com/rice#Ingredient"/>
+    <rdf:rest rdf:nodeID="n16199fc5d44145c78666c98c316d0680b11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#Variety">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">variety</rdfs:label>
+    <rdfs:label xml:lang="it">varietà</rdfs:label>
+    <skos:definition xml:lang="en">A cultivated variety (cultivar) of a crop plant, such as Carnaroli or Vialone Nano rice.</skos:definition>
+    <rdfs:subClassOf rdf:nodeID="n16199fc5d44145c78666c98c316d0680b5"/>
+    <rdfs:subClassOf rdf:nodeID="n16199fc5d44145c78666c98c316d0680b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#Phenotype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">phenotype</rdfs:label>
+    <rdfs:label xml:lang="it">fenotipo</rdfs:label>
+    <skos:definition xml:lang="en">The set of observable traits (e.g. grain length, amylose content, aroma) that characterises a variety.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.com/rice#hasPhenotype"/>
+    <owl:someValuesFrom rdf:resource="http://example.com/rice#Phenotype"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n16199fc5d44145c78666c98c316d0680b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#hasVariety">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has variety</rdfs:label>
+    <rdfs:label xml:lang="it">ha varietà</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.com/rice#Rice"/>
+    <rdfs:range rdf:resource="http://example.com/rice#Variety"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#Ingredient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">ingredient</rdfs:label>
+    <rdfs:label xml:lang="it">ingrediente</rdfs:label>
+    <skos:definition xml:lang="en">A food item used in a recipe.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b13">
+    <rdf:first rdf:resource="http://example.com/rice#Genotype"/>
+    <rdf:rest rdf:nodeID="n16199fc5d44145c78666c98c316d0680b14"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b11">
+    <rdf:first rdf:resource="http://example.com/rice#PreparationStep"/>
+    <rdf:rest rdf:nodeID="n16199fc5d44145c78666c98c316d0680b12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#PreparationStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">preparation step</rdfs:label>
+    <rdfs:label xml:lang="it">passo di preparazione</rdfs:label>
+    <skos:definition xml:lang="en">A single instruction in a recipe, performed in a given order.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b9">
+    <rdf:first rdf:resource="http://example.com/rice#Recipe"/>
+    <rdf:rest rdf:nodeID="n16199fc5d44145c78666c98c316d0680b10"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n16199fc5d44145c78666c98c316d0680b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.com/rice#hasIngredient"/>
+    <owl:someValuesFrom rdf:resource="http://example.com/rice#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.com/rice#risi_e_pisi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.com/rice#Recipe"/>
+    <rdfs:label xml:lang="it">risi e pisi</rdfs:label>
+    <skos:altLabel xml:lang="it">risi e bisi</skos:altLabel>
+    <skos:altLabel xml:lang="en">rice and peas</skos:altLabel>
+  </rdf:Description>
+</rdf:RDF>

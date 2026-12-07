@@ -1,0 +1,23 @@
+PREFIX :     <http://example.com/rice#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Amylose content and stickiness for every rice variety (cultivar),
+# one row per variety / trait / study. Works without a reasoner.
+SELECT ?variety ?trait ?value ?unit ?study ?ref WHERE {
+  ?v a :Variety ;
+     rdfs:label ?variety ;
+     :hasPhenotype ?ph .
+  FILTER(langMatches(lang(?variety), "en"))          # varieties also have an @it label ("Riso Arborio")
+  VALUES ?t { :AmyloseContent :Stickiness }
+  ?obs :isObservationOfPhenotype ?ph ;
+       :observesTrait ?t ;
+       :numericValue ?value .
+  BIND(STRAFTER(STR(?t), "#") AS ?trait)
+  OPTIONAL { ?obs :hasObservationUnit ?u .
+             ?u rdfs:label ?unit
+             FILTER(langMatches(lang(?unit), "en") || lang(?unit) = "") }
+  OPTIONAL { ?obs :fromStudy ?st .
+             ?st :studyLabel ?study .
+             OPTIONAL { ?st :studyURI ?ref } }
+}
+ORDER BY ?variety ?trait ?study

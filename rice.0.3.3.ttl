@@ -1,0 +1,255 @@
+@prefix :        <http://example.com/rice#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix qudt:    <http://qudt.org/schema/qudt/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <https://schema.org/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.com/rice>
+    a owl:Ontology ;
+    owl:versionIRI <http://example.com/rice/0.3.3> ;
+    owl:versionInfo "0.3.3" ;
+    owl:priorVersion <http://example.com/rice/0.3.2> ;
+    dcterms:title "Rice Recipe Ontology"@en,
+                  "Ontologia delle ricette a base di riso"@it ;
+    dcterms:description "An ontology modeling rice-based recipes, food items as ingredients (with rice as an ingredient), reified ingredient usages with quantities and units, ordered preparation steps, and rice varieties characterized by genotype and phenotype."@en ;
+    dcterms:created "2026-12-04"^^xsd:date ;
+    rdfs:label "Rice recipe ontology"@en,
+               "Ontologia delle ricette a base di riso"@it .
+
+#################################################################
+#    Classes
+#################################################################
+
+:Dataset a owl:Class ;
+    rdfs:subClassOf dcat:Dataset ;
+    rdfs:label "dataset"@en, "dataset"@it ;
+    skos:definition "A collection of data records, such as recipes or rice varieties, published or managed as a unit."@en .
+
+:Recipe a owl:Class ;
+    rdfs:subClassOf schema:Recipe ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasIngredient ;
+          owl:someValuesFrom :Ingredient ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasIngredientUsage ;
+          owl:someValuesFrom :IngredientUsage ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasPreparationStep ;
+          owl:someValuesFrom :PreparationStep ] ;
+    rdfs:label "recipe"@en, "ricetta"@it ;
+    skos:definition "A set of instructions for preparing a dish, listing ingredients, ingredient usages, and ordered preparation steps."@en .
+
+:Food a owl:Class ;
+    rdfs:label "food"@en, "alimento"@it ;
+    skos:definition "Any substance consumed to provide nutritional support or used in culinary preparation."@en .
+
+:Ingredient a owl:Class ;
+    rdfs:subClassOf :Food ;
+    rdfs:label "ingredient"@en, "ingrediente"@it ;
+    skos:definition "A food item used in preparing a recipe."@en .
+
+:Rice a owl:Class ;
+    rdfs:subClassOf :Ingredient ;
+    rdfs:label "rice"@en, "riso"@it ;
+    skos:definition "The grain of Oryza sativa (or Oryza glaberrima) used as a food ingredient."@en .
+
+:IngredientUsage a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty :isIngredientUsageOf ;
+          owl:onClass :Recipe ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :usesIngredient ;
+          owl:onClass :Ingredient ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "ingredient usage"@en, "uso dell'ingrediente"@it ;
+    skos:definition "The reified usage of an ingredient within a specific recipe, capturing quantity, unit, and preparation note."@en .
+
+:Unit a owl:Class ;
+    rdfs:subClassOf qudt:Unit ;
+    rdfs:label "unit of measurement"@en, "unità di misura"@it ;
+    skos:definition "A standardized quantity used to measure ingredient amounts (e.g., gram, milliliter, cup)."@en .
+
+:PreparationStep a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty :isPreparationStepOf ;
+          owl:onClass :Recipe ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( :isPreparationStepOf :stepNumber ) ;
+    skos:closeMatch schema:HowToStep ;
+    rdfs:label "preparation step"@en, "passo di preparazione"@it ;
+    skos:definition "A single instruction in a recipe, performed in a given order."@en .
+
+:Variety a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty :hasGenotype ;
+          owl:someValuesFrom :Genotype ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasPhenotype ;
+          owl:someValuesFrom :Phenotype ] ;
+    rdfs:label "variety"@en, "varietà"@it ;
+    skos:definition "A cultivated variety (cultivar) of a crop plant, such as Carnaroli or Vialone Nano rice."@en .
+
+:Genotype a owl:Class ;
+    rdfs:label "genotype"@en, "genotipo"@it ;
+    skos:definition "The genetic makeup that characterises a variety."@en .
+
+:Phenotype a owl:Class ;
+    rdfs:label "phenotype"@en, "fenotipo"@it ;
+    skos:definition "The set of observable traits (e.g. grain length, amylose content, aroma) that characterises a variety."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        :Dataset
+        :Recipe
+        :Food
+        :IngredientUsage
+        :Unit
+        :PreparationStep
+        :Variety
+        :Genotype
+        :Phenotype
+    ) .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:containsRecipe a owl:ObjectProperty ;
+    owl:inverseOf :isInDataset ;
+    rdfs:domain :Dataset ;
+    rdfs:range :Recipe ;
+    rdfs:label "contains recipe"@en, "contiene ricetta"@it .
+
+:isInDataset a owl:ObjectProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range :Dataset ;
+    rdfs:label "is in dataset"@en, "è nel dataset"@it .
+
+:containsVariety a owl:ObjectProperty ;
+    owl:inverseOf :varietyIsInDataset ;
+    rdfs:domain :Dataset ;
+    rdfs:range :Variety ;
+    rdfs:label "contains variety"@en, "contiene varietà"@it .
+
+:varietyIsInDataset a owl:ObjectProperty ;
+    rdfs:domain :Variety ;
+    rdfs:range :Dataset ;
+    rdfs:label "variety is in dataset"@en, "la varietà è nel dataset"@it .
+
+:hasIngredient a owl:ObjectProperty ;
+    owl:inverseOf :isIngredientOf ;
+    owl:propertyChainAxiom ( :hasIngredientUsage :usesIngredient ) ;
+    rdfs:domain :Recipe ;
+    rdfs:range :Ingredient ;
+    rdfs:label "has ingredient"@en, "ha ingrediente"@it .
+
+:isIngredientOf a owl:ObjectProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range :Recipe ;
+    rdfs:label "is ingredient of"@en, "è ingrediente di"@it .
+
+:hasIngredientUsage a owl:ObjectProperty ;
+    owl:inverseOf :isIngredientUsageOf ;
+    rdfs:domain :Recipe ;
+    rdfs:range :IngredientUsage ;
+    rdfs:label "has ingredient usage"@en, "ha uso dell'ingrediente"@it .
+
+:isIngredientUsageOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :IngredientUsage ;
+    rdfs:range :Recipe ;
+    rdfs:label "is ingredient usage of"@en, "è uso dell'ingrediente di"@it .
+
+:usesIngredient a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :IngredientUsage ;
+    rdfs:range :Ingredient ;
+    rdfs:label "uses ingredient"@en, "usa ingrediente"@it .
+
+:hasUnit a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :IngredientUsage ;
+    rdfs:range :Unit ;
+    rdfs:label "has unit"@en, "ha unità di misura"@it .
+
+:hasPreparationStep a owl:ObjectProperty ;
+    owl:inverseOf :isPreparationStepOf ;
+    rdfs:domain :Recipe ;
+    rdfs:range :PreparationStep ;
+    rdfs:label "has preparation step"@en, "ha passo di preparazione"@it .
+
+:isPreparationStepOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :PreparationStep ;
+    rdfs:range :Recipe ;
+    rdfs:label "is preparation step of"@en, "è passo di preparazione di"@it .
+
+:isDerivedFromVariety a owl:ObjectProperty ;
+    rdfs:domain :Rice ;
+    rdfs:range :Variety ;
+    rdfs:label "is derived from variety"@en, "deriva dalla varietà"@it .
+
+:hasGenotype a owl:ObjectProperty ;
+    rdfs:domain :Variety ;
+    rdfs:range :Genotype ;
+    rdfs:label "has genotype"@en, "ha genotipo"@it .
+
+:hasPhenotype a owl:ObjectProperty ;
+    rdfs:domain :Variety ;
+    rdfs:range :Phenotype ;
+    rdfs:label "has phenotype"@en, "ha fenotipo"@it .
+
+#################################################################
+#    Datatype Properties
+#################################################################
+
+:hasQuantity a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :IngredientUsage ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has quantity"@en, "ha quantità"@it .
+
+:preparationNote a owl:DatatypeProperty ;
+    rdfs:domain :IngredientUsage ;
+    rdfs:range xsd:string ;
+    rdfs:label "preparation note"@en, "nota di preparazione"@it .
+
+:stepNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf schema:position ;
+    rdfs:domain :PreparationStep ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "step number"@en, "numero del passo"@it .
+
+:instructionText a owl:DatatypeProperty ;
+    rdfs:subPropertyOf schema:text ;
+    rdfs:domain :PreparationStep ;
+    rdfs:range xsd:string ;
+    rdfs:label "instruction text"@en, "testo dell'istruzione"@it .
+
+:prepTimeMinutes a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "preparation time (minutes)"@en, "tempo di preparazione (minuti)"@it .
+
+:cookTimeMinutes a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "cooking time (minutes)"@en, "tempo di cottura (minuti)"@it .
+
+:servings a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "servings"@en, "porzioni"@it .
+
+#################################################################
+#    Example Individuals
+#################################################################
+
+:risi_e_pisi a owl:NamedIndividual, :Recipe ;
+    rdfs:label "risi e pisi"@it ;
+    skos:altLabel "risi e bisi"@it,
+                  "rice and peas"@en .

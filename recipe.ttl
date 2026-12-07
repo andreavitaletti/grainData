@@ -1,0 +1,113 @@
+@prefix :     <http://example.org/recipe-onto#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://example.org/recipe-onto>
+    a owl:Ontology ;
+    rdfs:label "Recipe and Rice Variety Ontology"@en ;
+    rdfs:comment "Recipes in datasets, their ingredients and preparation steps, and rice varieties characterised by genotype and phenotype."@en .
+
+#################################################################
+#  Classes
+#################################################################
+
+:Dataset a owl:Class ;
+    rdfs:label "dataset"@en ;
+    skos:definition "A collection of data records, such as recipes, published or managed as a unit."@en .
+
+:Recipe a owl:Class ;
+    rdfs:label "recipe"@en ;
+    skos:definition "A set of instructions for preparing a dish, listing ingredients and preparation steps."@en ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :isInDataset ;        owl:someValuesFrom :Dataset ] ,         # (1)
+        [ a owl:Restriction ; owl:onProperty :hasIngredient ;      owl:someValuesFrom :Ingredient ] ,      # (2)
+        [ a owl:Restriction ; owl:onProperty :hasPreparationStep ; owl:someValuesFrom :PreparationStep ] . # (3)
+
+:Ingredient a owl:Class ;
+    rdfs:label "ingredient"@en ;
+    skos:definition "A food item used in a recipe."@en .
+
+:PreparationStep a owl:Class ;
+    rdfs:label "preparation step"@en ;
+    skos:definition "A single instruction in a recipe, performed in a given order."@en .
+
+:Rice a owl:Class ;                                                                                      # (4)
+    rdfs:subClassOf :Ingredient ,
+        [ a owl:Restriction ; owl:onProperty :hasVariety ; owl:someValuesFrom :Variety ] ;                # (5)
+    rdfs:label "rice"@en ;
+    skos:definition "The grain of Oryza sativa (or Oryza glaberrima) used as a food ingredient."@en .
+
+:Variety a owl:Class ;
+    rdfs:label "variety"@en ;
+    skos:definition "A cultivated variety (cultivar) of a crop plant, such as Carnaroli or Basmati rice."@en ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :hasGenotype ;  owl:someValuesFrom :Genotype ] ,             # (6)
+        [ a owl:Restriction ; owl:onProperty :hasPhenotype ; owl:someValuesFrom :Phenotype ] .            # (7)
+
+:Genotype a owl:Class ;
+    rdfs:label "genotype"@en ;
+    skos:definition "The genetic makeup that characterises a variety."@en .
+
+:Phenotype a owl:Class ;
+    rdfs:label "phenotype"@en ;
+    skos:definition "The set of observable traits (e.g. grain length, amylose content, aroma) that characterises a variety."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Dataset :Recipe :Ingredient :PreparationStep :Variety :Genotype :Phenotype ) .
+
+#################################################################
+#  Object properties
+#################################################################
+
+:isInDataset a owl:ObjectProperty ;
+    rdfs:label "is in dataset"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:range :Dataset ;
+    owl:inverseOf :containsRecipe .
+
+:containsRecipe a owl:ObjectProperty ;
+    rdfs:label "contains recipe"@en ;
+    rdfs:domain :Dataset ;
+    rdfs:range :Recipe .
+
+:hasIngredient a owl:ObjectProperty ;
+    rdfs:label "has ingredient"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:range :Ingredient .
+
+:hasPreparationStep a owl:ObjectProperty ;
+    rdfs:label "has preparation step"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:range :PreparationStep .
+
+:hasVariety a owl:ObjectProperty ;
+    rdfs:label "has variety"@en ;
+    rdfs:domain :Rice ;
+    rdfs:range :Variety .
+
+:hasGenotype a owl:ObjectProperty ;
+    rdfs:label "has genotype"@en ;
+    rdfs:domain :Variety ;
+    rdfs:range :Genotype .
+
+:hasPhenotype a owl:ObjectProperty ;
+    rdfs:label "has phenotype"@en ;
+    rdfs:domain :Variety ;
+    rdfs:range :Phenotype .
+
+#################################################################
+#  Data properties
+#################################################################
+
+:stepNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "step number"@en ;
+    rdfs:domain :PreparationStep ;
+    rdfs:range xsd:positiveInteger .
+
+:instructionText a owl:DatatypeProperty ;
+    rdfs:label "instruction text"@en ;
+    rdfs:domain :PreparationStep ;
+    rdfs:range xsd:string .
