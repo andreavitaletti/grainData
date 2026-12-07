@@ -73,6 +73,26 @@ The authors accept no liability for how the code is used. This notice is not leg
 
 If you use data from these sources, cite them and follow their terms. RiceVarMap asks to be cited as RiceVarMap v3.0.
 
+### Why these recipe sources
+
+Each cuisine uses two sources of a different kind: one that records **traditional, heritage cooking** and one that shows **how people cook rice at home today**. This lets the analyses compare tradition with current practice inside each cuisine, and compare Italy with Korea on similar ground.
+
+| | Heritage / traditional | Everyday home cooking |
+|---|---|---|
+| **Italy** | Accademia Italiana della Cucina | GialloZafferano |
+| **Korea** | K-Food Archive | My Korean Kitchen |
+
+- **Accademia Italiana della Cucina.** A cultural institution whose aim is to document and protect the Italian culinary tradition. Its archive collects regional recipes as they are prepared locally, and **each recipe carries its region**, which makes regional analyses of rice dishes possible (risotti of the North, arancini and sartù of the South, …). It is the reference for "what Italian rice cooking traditionally is".
+- **GialloZafferano.** The most widely used Italian recipe website, so it reflects the rice dishes Italians actually look up and cook today, including modern variations. Its recipes have **structured ingredient lists with quantities**, which map directly onto the ontology's `IngredientUsage` (ingredient, quantity, unit). Being a popular site, it also publishes foreign and fusion dishes: these 79 recipes were identified by hand and kept out of the Italian dataset (see `recipes/giallozafferano/gz_not_italian.md`).
+- **K-Food Archive.** An archive devoted to Korean food culture, with an English-language **rice category** dedicated to Korean rice dishes. It gives the traditional side of Korean rice cooking, and every recipe also carries its Korean name, which helps match dishes across sources.
+- **My Korean Kitchen.** A long-running English-language blog of Korean home cooking written by a Korean author for cooks outside Korea, which makes it a good counterpart to GialloZafferano. Its recipes are **richly structured** (ingredient groups with quantities, steps, course, cuisine, times, servings, nutrition) and are served through the site's public WordPress API, so they can be collected reliably and with little load on the site. It replaces Maangchi, the best-known source in this space, because maangchi.com refuses automated access.
+
+All four sources also meet the practical requirements of the project:
+
+- **rice is a category of its own** (or can be selected reliably from ingredients), so the rice recipes can be collected without guessing;
+- the recipes include **ingredient lists and methods**, not only titles, which is what the ontology models;
+- the sites **allow automated access** in their `robots.txt` at the pace used by `polite_fetch.py`; sites that refuse it were not used.
+
 ---
 
 ## Rebuilding the knowledge graph
