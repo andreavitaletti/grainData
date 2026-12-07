@@ -36,6 +36,7 @@ rice.0.4.1.ttl
 recipe.owl
 recipe.ttl
 recipe-examples.*
+recipes/AccademiaItalianaDellaCucina/ontology.ttl
 
 # ---------------------------------------------------------------------------
 # Local environments and build artefacts
