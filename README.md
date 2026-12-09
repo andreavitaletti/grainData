@@ -21,7 +21,7 @@ It does **not** publish the knowledge graph itself, nor the recipes it is built 
 | `recipes/*/` (`*.py`) | Scrapers and filters, one folder per source | PolyForm Noncommercial 1.0.0 |
 | `recipes/polite_fetch.py` | Shared HTTP client of the scrapers: honest User-Agent, `robots.txt` check, delays, stop on HTTP 429/503 | PolyForm Noncommercial 1.0.0 |
 | `genopheno/*.py` | Download and extraction scripts for phenotype and genotype data | PolyForm Noncommercial 1.0.0 |
-| `work_with_onto/` | OWL 2 RL materialization and example SPARQL queries | PolyForm Noncommercial 1.0.0 |
+| `work_with_onto/` | OWL 2 RL materialization, example SPARQL queries, and the [knowledge graph vs. LLM comparison](#knowledge-graph-or-llm) | PolyForm Noncommercial 1.0.0 |
 | `llm_prompt.md` | System prompt for an LLM that answers questions with SPARQL over the graph | CC BY 4.0 |
 
 ### Not included
@@ -123,6 +123,27 @@ python3 -m venv .venv && .venv/bin/pip install rdflib owlrl
 Websites change: a scraper may need updating, and a rebuilt graph may differ from the one used in our analyses.
 
 ---
+
+## Knowledge graph or LLM?
+
+What does the knowledge graph answer better than a large language model? [`work_with_onto/beyondLLM.md`](work_with_onto/beyondLLM.md) explains this with six demos run on the graph ([`beyond_llm_demo.py`](work_with_onto/beyond_llm_demo.py)). Each demo is compared with the answers of three LLMs (Claude Opus, Sonnet and Haiku) that answered the same questions from their own knowledge, without tools ([`llm_baseline_answers.md`](work_with_onto/llm_baseline_answers.md); one run each, December 2026).
+
+| Question | LLMs without the graph | Knowledge graph |
+|---|---|---|
+| Share of GialloZafferano rice recipes naming a cultivar | "40–60 %" | 84 % (209 of 249) |
+| Rice in the Accademia's Risotto alla milanese | "riso", Carnaroli or Arborio (Vialone Nano once, as an option) | Vialone Nano |
+| Stickiness of Carnaroli | "below 1 g·cm" / "5–6 g·cm" / "don't know" | no value in the data |
+| Amylose of Black Venere | "15–18 %" / "18–22 %" / "22–23 %" | no value in the data |
+| Amylose of Baldo | "17–19 %" / "high, 22–25 %" / "low 20s" | 17.7 % (Ente Risi) and 14.36 % (Zhao et al. 2011) |
+| Genome record of Carnaroli | "I don't know" (all three) | NCBI SRA run SRR13307684 |
+| Is a dish whose only rice is rice wine a rice recipe? | No (all three) | No: one rule in the ontology, applied to all 4,881 ingredient usages |
+
+In short:
+- The graph answers from the evidence it holds. It gives exact counts, every value with its source, conflicting measurements side by side, and an explicit "no value" where the data has a gap.
+- The models do well on judgement (the last row) and on common knowledge. Where the data is surprising they guess wrong, and for values that do not exist in the data they produce figures that disagree with each other.
+- An LLM remains the better tool for explaining mechanisms, for open-ended cooking help and for natural language. [`llm_prompt.md`](llm_prompt.md) combines the two: the LLM writes SPARQL queries and answers only from their results.
+
+The baseline is small (three models from one vendor, one run each, scored by hand): treat it as an illustration, not a benchmark.
 
 ## Licenses
 
