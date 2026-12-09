@@ -24,6 +24,9 @@ The scripts read the ontology files from the parent folder (`..`), so they work 
 | `carnaroli_recipes.py` | Lists all recipes that use Carnaroli rice |
 | `amylose_stickiness.rq` | SPARQL query: amylose content and stickiness of every rice variety, with unit, study and study URI |
 | `example.md` | Worked example: the amylose/stickiness query, the resulting table with sources, and notes on how to read it |
+| `beyond_llm_demo.py` | Demo: six kinds of question the knowledge graph answers better than an LLM (joins across sources, counts, unknowns, provenance, definitions, inference) |
+| `beyondLLM.md` | Explanation of the demo, with its results, compared with the answers of three LLMs without the graph, and where an LLM does better |
+| `llm_baseline_answers.md` | Prompt and full answers of the three LLMs (Claude Opus, Sonnet, Haiku) used as the baseline |
 | `rice-abox-inferred.ttl` | Output of `materialize.py` (generated, ~10 MB) |
 
 ## `materialize.py`: OWL 2 RL reasoning
