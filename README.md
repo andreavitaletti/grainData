@@ -145,6 +145,24 @@ In short:
 
 The baseline is small (three models from one vendor, one run each, scored by hand): treat it as an illustration, not a benchmark.
 
+## Extending to other data sources
+
+The ontology does not depend on the four recipe sites or the cultivar tables used so far. A new source is added by writing a loader that maps it onto the same classes. The schema, the queries and the reasoning stay as they are.
+
+**A new recipe source** (for example another rice cuisine: Japanese, Spanish, Indian, or more Korean sites):
+1. Write a scraper or downloader in `recipes/<source>/`, using `recipes/polite_fetch.py`, and read the [research-use notice](#research-use-notice) first.
+2. Add a block to `build_recipes_abox()` in `build_abox.py` that creates a `:Dataset` and its `:Recipe` individuals. Use the existing helpers: `get_ingredient_uri()` (which classifies rice and links named cultivars), `add_usage()` and `add_step()`.
+3. Rebuild. `prune_recipes_without_rice()` keeps the dataset within its scope, rice recipes only, and prints any recipe it drops.
+
+**New cultivars or measurements** (for example more accessions from the 3,000 Rice Genomes Project, or other phenotype studies):
+1. Add rows to the cultivar tables in `genopheno/`, each value with its study.
+2. Add new cultivar names to `CULTIVAR_KEYWORDS` in `build_abox.py`, so that recipes naming them are linked.
+3. Add new traits to `rice-traits.ttl`.
+
+**New kinds of data** (for example food composition tables for nutrition, flavour compound databases, or links to FoodOn and Wikidata) need new classes or properties in the ontology first, then a loader.
+
+Each new source brings its own coverage and biases (see [Why these recipe sources](#why-these-recipe-sources)), so record its provenance as a `:Dataset` or `:Study`, as the current sources do.
+
 ## Licenses
 
 - **Ontology and trait vocabulary** (`*.ttl`, `*.owl`, `llm_prompt.md`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); full text in [`LICENSE-ontology`](LICENSE-ontology). The ontology header also states it (`dcterms:license`).
